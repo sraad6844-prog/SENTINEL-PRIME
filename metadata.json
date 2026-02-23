@@ -1,0 +1,7 @@
+{
+  "name": "SENTINEL PRIME",
+  "description": "Holistic Cybersecurity Ecosystem with AI-driven threat detection, 3D network visualization, and automated security auditing.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

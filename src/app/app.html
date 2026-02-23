@@ -1,0 +1,407 @@
+<div class="min-h-screen flex flex-col overflow-hidden">
+  <!-- Scanline effect -->
+  <div class="scanline"></div>
+
+  <!-- Header -->
+  <header class="h-16 border-b border-white/10 bg-cyber-black/80 backdrop-blur-md flex items-center justify-between px-6 z-50">
+    <div class="flex items-center gap-4">
+      <div class="w-10 h-10 bg-cyber-blue flex items-center justify-center rounded-sm rotate-45 group cursor-pointer hover:rotate-90 transition-all duration-500">
+        <mat-icon class="text-black -rotate-45 group-hover:-rotate-90 transition-all duration-500">security</mat-icon>
+      </div>
+      <div>
+        <h1 class="text-xl font-display glitch-text" data-text="SENTINEL PRIME">SENTINEL PRIME</h1>
+        <p class="text-[10px] font-mono text-cyber-blue tracking-[0.3em] uppercase opacity-70">Holistic Cyber Ecosystem</p>
+      </div>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-1">
+      <button (click)="setTab('dashboard')" [class.text-cyber-blue]="activeTab() === 'dashboard'" class="px-4 py-2 font-display text-xs uppercase tracking-widest hover:text-cyber-blue transition-colors">
+        Dashboard
+      </button>
+      <button (click)="setTab('recon')" [class.text-cyber-blue]="activeTab() === 'recon'" class="px-4 py-2 font-display text-xs uppercase tracking-widest hover:text-cyber-blue transition-colors">
+        Recon
+      </button>
+      <button (click)="setTab('auditing')" [class.text-cyber-blue]="activeTab() === 'auditing'" class="px-4 py-2 font-display text-xs uppercase tracking-widest hover:text-cyber-blue transition-colors">
+        Auditing
+      </button>
+      <button (click)="setTab('cloud')" [class.text-cyber-blue]="activeTab() === 'cloud'" class="px-4 py-2 font-display text-xs uppercase tracking-widest hover:text-cyber-blue transition-colors">
+        Cloud
+      </button>
+      <button (click)="setTab('malware')" [class.text-cyber-blue]="activeTab() === 'malware'" class="px-4 py-2 font-display text-xs uppercase tracking-widest hover:text-cyber-blue transition-colors">
+        Malware
+      </button>
+      <button (click)="setTab('ai')" [class.text-cyber-blue]="activeTab() === 'ai'" class="px-4 py-2 font-display text-xs uppercase tracking-widest hover:text-cyber-blue transition-colors">
+        AI Brain
+      </button>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <div class="flex flex-col items-end">
+        <span class="text-[10px] font-mono text-cyber-green uppercase">System Status: Optimal</span>
+        <span class="text-[10px] font-mono text-white/40 uppercase">Uptime: 142:12:05</span>
+      </div>
+      <div class="w-8 h-8 rounded-full border border-cyber-blue/50 p-0.5">
+        <img src="https://picsum.photos/seed/hacker/100/100" class="w-full h-full rounded-full grayscale hover:grayscale-0 transition-all duration-500" alt="User">
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 overflow-y-auto custom-scrollbar">
+    
+    @if (activeTab() === 'dashboard') {
+      <div class="grid grid-cols-12 gap-6 h-full">
+        <!-- Left Column: Stats & Vulnerabilities -->
+        <div class="col-span-12 lg:col-span-4 space-y-6">
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="cyber-card p-4 flex flex-col justify-between h-32">
+              <span class="text-[10px] font-mono text-white/40 uppercase">Total Scans</span>
+              <span class="text-3xl font-display text-cyber-blue">1,284</span>
+              <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-blue w-3/4"></div>
+              </div>
+            </div>
+            <div class="cyber-card p-4 flex flex-col justify-between h-32">
+              <span class="text-[10px] font-mono text-white/40 uppercase">Threats Blocked</span>
+              <span class="text-3xl font-display text-cyber-pink">42</span>
+              <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                <div class="h-full bg-cyber-pink w-1/4"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Threat Globe -->
+          <div class="h-64">
+            <app-threat-globe></app-threat-globe>
+          </div>
+
+          <!-- System Health & Modules -->
+          <div class="cyber-card p-4 space-y-4">
+            <h2 class="text-xs font-display uppercase tracking-widest text-cyber-blue">Autonomous Systems</h2>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <mat-icon class="text-xs text-cyber-green">auto_fix_high</mat-icon>
+                  <span class="text-[10px] font-mono text-white/60">Self-Healing Code</span>
+                </div>
+                <span class="text-[8px] px-1.5 py-0.5 rounded border border-cyber-green/50 bg-cyber-green/10 text-cyber-green uppercase">Active</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <mat-icon class="text-xs text-cyber-blue">query_stats</mat-icon>
+                  <span class="text-[10px] font-mono text-white/60">Predictive Defense</span>
+                </div>
+                <span class="text-[8px] px-1.5 py-0.5 rounded border border-cyber-blue/50 bg-cyber-blue/10 text-cyber-blue uppercase">Standby</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <mat-icon class="text-xs text-cyber-pink">hub</mat-icon>
+                  <span class="text-[10px] font-mono text-white/60">Swarm Intelligence</span>
+                </div>
+                <span class="text-[8px] px-1.5 py-0.5 rounded border border-cyber-pink/50 bg-cyber-pink/10 text-cyber-pink uppercase">Syncing</span>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-white/5 grid grid-cols-3 gap-2">
+              <div class="text-center">
+                <div class="text-[8px] text-white/40 uppercase mb-1">Blockchain</div>
+                <div class="w-1.5 h-1.5 rounded-full bg-cyber-green mx-auto"></div>
+              </div>
+              <div class="text-center">
+                <div class="text-[8px] text-white/40 uppercase mb-1">Cloud/K8s</div>
+                <div class="w-1.5 h-1.5 rounded-full bg-cyber-green mx-auto"></div>
+              </div>
+              <div class="text-center">
+                <div class="text-[8px] text-white/40 uppercase mb-1">RF/Spectrum</div>
+                <div class="w-1.5 h-1.5 rounded-full bg-cyber-yellow mx-auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vulnerability List -->
+          <div class="cyber-card flex flex-col h-[calc(100vh-580px)]">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+              <h2 class="text-sm">Active Vulnerabilities</h2>
+              <button (click)="generateReport()" class="text-[10px] font-mono text-cyber-blue uppercase hover:underline">Generate Report</button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
+              @for (vuln of vulnerabilities(); track vuln.id) {
+                <div (click)="selectVulnerability(vuln)" [class.border-cyber-blue]="selectedVulnerability()?.id === vuln.id" class="p-3 border border-white/5 bg-white/5 rounded hover:bg-white/10 transition-colors cursor-pointer group">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-mono text-white/60">{{ vuln.id }}</span>
+                    <span [class]="'text-[8px] px-1.5 py-0.5 rounded border uppercase ' + getSeverityClass(vuln.severity)">
+                      {{ vuln.severity }}
+                    </span>
+                  </div>
+                  <h3 class="text-sm font-medium group-hover:text-cyber-blue transition-colors">{{ vuln.type }}</h3>
+                  <div class="flex items-center gap-2 mt-2 text-[10px] font-mono text-white/40">
+                    <mat-icon class="text-[12px] w-3 h-3">location_on</mat-icon>
+                    <span>{{ vuln.target }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Column: 3D Map & Terminal or Details -->
+        <div class="col-span-12 lg:col-span-8 space-y-6 flex flex-col">
+          @if (selectedVulnerability()) {
+            <div class="flex-1 cyber-card p-6 animate-in slide-in-from-right-4">
+              <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-4">
+                  <button (click)="selectedVulnerability.set(null)" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors">
+                    <mat-icon>arrow_back</mat-icon>
+                  </button>
+                  <h2 class="text-xl font-display">{{ selectedVulnerability()?.type }}</h2>
+                </div>
+                <span [class]="'px-3 py-1 rounded border uppercase font-display text-xs ' + getSeverityClass(selectedVulnerability()!.severity)">
+                  {{ selectedVulnerability()?.severity }}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                  <div>
+                    <h4 class="text-[10px] font-mono text-white/40 uppercase mb-2">Description</h4>
+                    <p class="text-sm text-white/80 leading-relaxed">{{ selectedVulnerability()?.description }}</p>
+                  </div>
+                  <div>
+                    <h4 class="text-[10px] font-mono text-white/40 uppercase mb-2">Remediation</h4>
+                    <p class="text-sm text-cyber-green leading-relaxed">{{ selectedVulnerability()?.remediation }}</p>
+                  </div>
+                  <div class="flex gap-4">
+                    <button class="cyber-button cyber-button-primary text-xs">Apply Auto-Fix</button>
+                    <button class="cyber-button cyber-button-outline text-xs">Ignore Threat</button>
+                  </div>
+                </div>
+                
+                <div class="space-y-4">
+                  <h4 class="text-[10px] font-mono text-white/40 uppercase">AI Agent Analysis</h4>
+                  <div class="cyber-card p-4 bg-black/40 border-cyber-blue/20 h-64 overflow-y-auto custom-scrollbar">
+                    @if (isAnalyzing()) {
+                      <div class="h-full flex flex-col items-center justify-center gap-2">
+                        <div class="w-8 h-8 border-2 border-cyber-blue border-t-transparent rounded-full animate-spin"></div>
+                        <span class="text-[8px] font-mono uppercase animate-pulse">Agent Thinking...</span>
+                      </div>
+                    } @else {
+                      <div class="font-mono text-xs text-white/80 whitespace-pre-wrap">{{ aiResponse() }}</div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          } @else if (generatedReport()) {
+            <div class="flex-1 cyber-card p-6 animate-in zoom-in-95 overflow-y-auto custom-scrollbar">
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-display">Security Audit Report</h2>
+                <button (click)="generatedReport.set(null)" class="text-xs font-mono text-cyber-pink uppercase hover:underline">Close Report</button>
+              </div>
+              <pre class="bg-black/60 p-6 border border-white/10 rounded font-mono text-xs text-cyber-green overflow-x-auto">{{ generatedReport() | json }}</pre>
+            </div>
+          } @else {
+            <div class="flex-1 min-h-[400px]">
+              <app-network-map></app-network-map>
+            </div>
+          }
+          
+          <div class="h-64">
+            <app-terminal></app-terminal>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (activeTab() === 'recon') {
+      <div class="max-w-6xl mx-auto grid grid-cols-12 gap-6">
+        <div class="col-span-12 md:col-span-4 space-y-6">
+          <div class="cyber-card p-6">
+            <h2 class="text-sm mb-4 uppercase tracking-widest text-cyber-blue">Target Reconnaissance</h2>
+            <div class="space-y-4">
+              <div>
+                <label class="text-[10px] font-mono text-white/40 uppercase block mb-1">Target IP / Domain</label>
+                <input type="text" [value]="reconTarget()" (input)="reconTarget.set($any($event.target).value)" class="cyber-input w-full" placeholder="e.g. 192.168.1.15">
+              </div>
+              <button (click)="runRecon()" [disabled]="isScanning()" class="cyber-button cyber-button-primary w-full flex items-center justify-center gap-2">
+                @if (isScanning()) {
+                  <div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
+                  <span>Scanning...</span>
+                } @else {
+                  <mat-icon class="text-sm">radar</mat-icon>
+                  <span>Start Recon</span>
+                }
+              </button>
+            </div>
+          </div>
+
+          @if (reconData()) {
+            <div class="cyber-card p-6 animate-in fade-in slide-in-from-left-4">
+              <h2 class="text-sm mb-4 uppercase tracking-widest text-cyber-green">Host Information</h2>
+              <div class="space-y-3 font-mono text-xs">
+                <div class="flex justify-between border-b border-white/5 pb-1">
+                  <span class="text-white/40">OS:</span>
+                  <span class="text-white">{{ reconData().os }}</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-1">
+                  <span class="text-white/40">Last Seen:</span>
+                  <span class="text-white">{{ reconData().last_seen | date:'shortTime' }}</span>
+                </div>
+                <div>
+                  <span class="text-white/40 block mb-2">Open Ports:</span>
+                  <div class="flex flex-wrap gap-2">
+                    @for (port of reconData().ports; track port) {
+                      <span class="px-2 py-1 bg-cyber-blue/10 border border-cyber-blue/30 text-cyber-blue rounded">{{ port }}</span>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="col-span-12 md:col-span-8">
+          <div class="cyber-card h-full flex flex-col min-h-[500px]">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+              <h2 class="text-sm">Scan Output</h2>
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-cyber-green"></div>
+                <span class="text-[10px] font-mono uppercase">Live Stream</span>
+              </div>
+            </div>
+            <div class="flex-1 p-6 font-mono text-xs space-y-4 overflow-y-auto custom-scrollbar">
+              @if (scanResults().length === 0 && !isScanning()) {
+                <div class="h-full flex flex-col items-center justify-center opacity-20">
+                  <mat-icon class="text-6xl mb-4">search</mat-icon>
+                  <span>No scan data available. Initiate recon to begin.</span>
+                </div>
+              }
+              @for (result of scanResults(); track result.tool) {
+                <div class="space-y-2 animate-in fade-in slide-in-from-bottom-2">
+                  <div class="flex items-center gap-2 text-cyber-blue">
+                    <mat-icon class="text-sm">terminal</mat-icon>
+                    <span class="uppercase tracking-widest">[{{ result.tool }}]</span>
+                    <span class="text-white/20 ml-auto">{{ result.timestamp | date:'mediumTime' }}</span>
+                  </div>
+                  <pre class="bg-black/40 p-4 border border-white/5 rounded text-white/80 whitespace-pre-wrap">{{ result.output }}</pre>
+                </div>
+              }
+              @if (isScanning()) {
+                <div class="flex items-center gap-2 text-cyber-blue animate-pulse">
+                  <mat-icon class="text-sm">sync</mat-icon>
+                  <span>Intercepting packets... Analysing response headers...</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (activeTab() === 'auditing') {
+      <div class="max-w-6xl mx-auto grid grid-cols-12 gap-6">
+        <div class="col-span-12 md:col-span-4 space-y-6">
+          <div class="cyber-card p-6">
+            <h2 class="text-sm mb-4 uppercase tracking-widest text-cyber-pink">Vulnerability Auditing</h2>
+            <div class="space-y-4">
+              <div>
+                <label class="text-[10px] font-mono text-white/40 uppercase block mb-1">Web API / URL</label>
+                <input type="text" [value]="auditTarget()" (input)="auditTarget.set($any($event.target).value)" class="cyber-input w-full" placeholder="e.g. https://api.target.com">
+              </div>
+              <button (click)="runAudit()" [disabled]="isAuditing()" class="cyber-button cyber-button-primary w-full flex items-center justify-center gap-2">
+                @if (isAuditing()) {
+                  <div class="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
+                  <span>Auditing...</span>
+                } @else {
+                  <mat-icon class="text-sm">bug_report</mat-icon>
+                  <span>Start Audit</span>
+                }
+              </button>
+            </div>
+          </div>
+
+          <div class="cyber-card p-6">
+            <h2 class="text-sm mb-4 uppercase tracking-widest text-cyber-yellow">Audit Policy</h2>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-[10px] font-mono">
+                <span class="text-white/60">SQL Injection:</span>
+                <span class="text-cyber-green">ENABLED</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono">
+                <span class="text-white/60">XSS Payloads:</span>
+                <span class="text-cyber-green">ENABLED</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono">
+                <span class="text-white/60">RCE Detection:</span>
+                <span class="text-cyber-green">ENABLED</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono">
+                <span class="text-white/60">Fuzzing Depth:</span>
+                <span class="text-cyber-blue">DEEP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-12 md:col-span-8">
+          <div class="cyber-card h-full flex flex-col min-h-[500px]">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+              <h2 class="text-sm">Audit Findings</h2>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono text-white/40">THREAT_LEVEL:</span>
+                <span class="text-cyber-pink font-display text-xs">ELEVATED</span>
+              </div>
+            </div>
+            <div class="flex-1 p-6 font-mono text-xs space-y-4 overflow-y-auto custom-scrollbar">
+              @if (auditResults().length === 0 && !isAuditing()) {
+                <div class="h-full flex flex-col items-center justify-center opacity-20">
+                  <mat-icon class="text-6xl mb-4">security</mat-icon>
+                  <span>No audit findings. Start a scan to find vulnerabilities.</span>
+                </div>
+              }
+              @for (result of auditResults(); track result.tool) {
+                <div class="p-4 border border-cyber-pink/20 bg-cyber-pink/5 rounded animate-in zoom-in-95">
+                  <div class="flex items-center gap-2 text-cyber-pink mb-2">
+                    <mat-icon class="text-sm">warning</mat-icon>
+                    <span class="uppercase tracking-widest font-bold">{{ result.tool }} FINDING</span>
+                  </div>
+                  <div class="text-white/80 whitespace-pre-wrap">{{ result.output }}</div>
+                </div>
+              }
+              @if (isAuditing()) {
+                <div class="space-y-2">
+                  <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                    <div class="h-full bg-cyber-pink animate-progress-indefinite"></div>
+                  </div>
+                  <div class="text-center text-[8px] text-cyber-pink uppercase animate-pulse">Fuzzing endpoints... Testing payload 42/1024</div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+  </main>
+
+  <!-- Footer / Status Bar -->
+  <footer class="h-8 border-t border-white/10 bg-black/80 flex items-center justify-between px-6 text-[10px] font-mono z-50">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2">
+        <span class="text-white/40">CPU:</span>
+        <span class="text-cyber-green">12%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-white/40">RAM:</span>
+        <span class="text-cyber-yellow">4.2GB</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-white/40">NET:</span>
+        <span class="text-cyber-blue">120Mb/s</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-white/20">SENTINEL PRIME v4.0.0-STABLE</span>
+      <span class="text-cyber-blue">ENCRYPTION: AES-256-GCM</span>
+    </div>
+  </footer>
+</div>
